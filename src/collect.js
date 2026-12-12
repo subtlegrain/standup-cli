@@ -24,8 +24,9 @@ const isoSeconds = (d) => `@${Math.floor(d.getTime() / 1000)}`;
 async function scanRepo(path, { root, range, matches, now, limit }) {
   const g = (args, fallback = '') => limit(() => gitSafe(path, args, fallback));
   const status = parseStatus(await g(['status', '--porcelain=v1', '--branch', '--untracked-files=normal']));
+  const rel = relative(root, path);
   const repo = {
-    name: relative(root, path) || basename(path),
+    name: rel && !rel.startsWith('..') ? rel : basename(path),
     path,
     currentBranch: status.branch,
     empty: status.empty,
