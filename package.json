@@ -1,0 +1,27 @@
+{
+  "name": "standup-cli",
+  "version": "0.1.0",
+  "description": "What you actually did yesterday, across every repo. Zero-config git standup digest with a terminal heatmap.",
+  "type": "module",
+  "bin": {
+    "standup-cli": "bin/standup.js",
+    "standup": "bin/standup.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "scripts": {
+    "test": "TZ=UTC node --test --test-reporter=spec test/*.test.js",
+    "start": "node bin/standup.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": ["git", "standup", "cli", "heatmap", "timesheet", "productivity"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/subtlegrain/standup-cli.git"
+  }
+}
